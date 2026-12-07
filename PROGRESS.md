@@ -1,25 +1,20 @@
-# ArchViz Studio — Progress Tracker
+# Progress
 
-**Current Phase:** Phase 0 (Repository, Rules, Skills & Web App Foundation)  
-**GitHub Remote:** `https://github.com/syamsulrahmat/archviz-studio`
+**Branch:** `feature/phase1-color-match` · **Milestone aktif:** M0 — Hardening & fondasi kualitas · Rencana lengkap: [`docs/ROADMAP.md`](docs/ROADMAP.md)
 
----
+## Selesai
+- Phase 0: repo, Vite + React + TS + Tailwind + WebGL2 skeleton; paket deploy Docker/Nginx/Unraid/Cloudflare.
+- Phase 1A: loader multi-pass D5 (auto-suffix, validasi resolusi, solo pass), AO Multiply + Cool Sky Tint live, viewport (zoom berpusat kursor, Fit, 1:1, loupe 1:1, split Before/After).
+- **2026-12-07 — M0 hardening (Claude):**
+  - Decode sekali via `createImageBitmap` tanpa konversi ICC; `LoadedPass` memegang `bitmap` + `id`.
+  - `loadFiles()` di store + toast error load; validasi `MAX_TEXTURE_SIZE`.
+  - Render rAF-coalesced, uniform location di-cache, selector `useShallow`.
+  - Wheel non-passive, WebGL context loss/restore, radius loupe × devicePixelRatio.
+  - Migrasi dokumentasi: `AGENTS.md`/`.agents/` → `CLAUDE.md` + `.claude/skills/archviz-color-match`; `docs/BLUEPRINT.md` & `docs/CONTEXT_HANDOFF.md` digantikan `docs/ROADMAP.md` + `context/`.
+  - typecheck ✅ · test 10/10 ✅ · build ✅ (belum diuji manual di browser setelah refactor).
 
-## Completed Milestones
-- [x] Validated studio color calibration methodology on Joyhome A-A3 (`7680×5760`) across all 6 exterior materials (see `.agents/skills/archviz-color-match/SKILL.md`).
-- [x] Finalized 100% Browser-Native WebGL2 architecture (`docs/BLUEPRINT.md`, `docs/CONTEXT_HANDOFF.md`).
-- [x] Established cross-machine continuity via GitHub + `AGENTS.md` + `.agents/skills/`.
-- [x] Phase 0: Repository initialized, Node.js LTS installed, Vite + React + TypeScript + Tailwind + WebGL2 skeleton verified and pushed.
-- [x] Phase 0+: Added Unraid Docker + Nginx + Cloudflare Tunnel deployment package (`Dockerfile`, `docker-compose.yml`, `nginx.conf`, `docs/DEPLOY_UNRAID_CLOUDFLARE.md`) and updated `AGENTS.md`.
-
-## Next Up — Phase 1: 8K WebGL2 Viewport + Auto Color Match
-- [ ] Drag-and-drop D5 Render pass loader (`Beauty`, `MaterialID`, `SkyMask`, `AO`, `Transparent`, optional `Normal`/`Depth`).
-- [ ] Real-time 60 FPS WebGL2 canvas with smooth pan/zoom, 1:1 loupe, and Before/After split slider.
-- [ ] Web Worker: `MaterialID` color extractor + Sunlit Face Detector (luminance clustering + morphological erosion).
-- [ ] Interactive Color Match panel: swatch drop + multi-material swatch cropper + 3-channel Curves with automatic Highlight Anchor + Tier-2 Vibrance/Lightness.
-- [ ] Full-resolution 8K GPU PNG/JPG export matching viewport output.
-
-## Upcoming Phases
-- [ ] **Phase 2:** Sky Replacement + Anti-Halo Defringe, Window Reflection Studio, Global Sun Dial, AO & Grounding/Cast Shadow Engine.
-- [ ] **Phase 3:** Studio Asset Placer (Plantation, People, Cars) with automatic Contact Shadow + Progressive Penumbra Cast Shadow Fall-Off.
-- [ ] **Phase 4:** Non-destructive `.avz` recipe save/load, cross-view batch apply, and office LAN production build.
+## Berikutnya
+1. Uji manual di Chrome/Edge: drop render 8K + passes, zoom/pan, loupe, Before/After, solo pass.
+2. Commit & push, buka PR ke `main`.
+3. Sisa M0: ESLint + Prettier, GitHub Actions CI, fixture uji, panel performa.
+4. M1: Worker analisa MaterialID + sunlit face.
