@@ -19,6 +19,7 @@ Thumbs.db
 .idea/
 
 # Heavy local renders / test exports (never commit 8K rasters)
+studio-assets/
 local-renders/
 exports/
 *.psd

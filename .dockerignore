@@ -10,3 +10,6 @@ exports
 *.exr
 *.tif
 *.tiff
+studio-assets
+context
+.claude
