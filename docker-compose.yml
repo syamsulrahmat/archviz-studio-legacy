@@ -1,0 +1,12 @@
+services:
+  archviz-studio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: archviz-studio
+    restart: unless-stopped
+    ports:
+      - "8088:80"
+    volumes:
+      # Live Studio Asset Library shared via Unraid SMB (\\mattlab\MyApp\archviz-studio\studio-assets)
+      - ./studio-assets:/usr/share/nginx/html/studio-assets:ro

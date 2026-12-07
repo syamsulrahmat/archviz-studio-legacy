@@ -1,0 +1,12 @@
+node_modules
+dist
+.git
+.vite
+local-renders
+exports
+*.log
+*.psd
+*.psb
+*.exr
+*.tif
+*.tiff

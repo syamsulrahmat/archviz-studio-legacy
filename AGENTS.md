@@ -15,5 +15,8 @@
 - **Highlight Anchoring on Dark Organic Materials:** When adjusting dark wood via Curves, anchor upper splines linearly (`[90, 90]` / `[128, 128]`) so Blue does not bow upward into specular highlights.
 - **Clean Mask Edges:** Assign anti-aliased boundary pixels to nearest material and apply color decontamination (anti-halo defringe) on `SkyMask` edges.
 
-## Cross-Machine Continuity
+## Cross-Machine Continuity & Communication Style
+- **Step-by-Step Guidance:** Guide the user clearly step by step rather than jumping ahead unannounced.
+- **Model Recommendation Footer (Mandatory):** At the end of **every** response, include a short recommendation on which **Gemini model / reasoning tier** is best suited for the next step (e.g., *Gemini Pro (High)* for complex WebGL2 shaders, computer-vision workers, and architecture; *Gemini Pro (Medium) / Flash* for UI tweaks, styling, or routine DevOps tasks).
+- **Deployment Target:** Production runs via Docker (`nginx:alpine`) on the user's Unraid server (`/mnt/user/MyApp/archviz-studio`, SMB `\\mattlab\MyApp\archviz-studio`) exposed through **Cloudflare Tunnel** to their private domain, with `/studio-assets` bind-mounted for live SMB asset updates.
 - Before ending a session or switching machines (office PC <-> personal PC), update `PROGRESS.md` (and `docs/CONTEXT_HANDOFF.md` if major architectural decisions changed) and remind the user to `git push`.

@@ -10,6 +10,7 @@
 - [x] Finalized 100% Browser-Native WebGL2 architecture (`docs/BLUEPRINT.md`, `docs/CONTEXT_HANDOFF.md`).
 - [x] Established cross-machine continuity via GitHub + `AGENTS.md` + `.agents/skills/`.
 - [x] Phase 0: Repository initialized, Node.js LTS installed, Vite + React + TypeScript + Tailwind + WebGL2 skeleton verified and pushed.
+- [x] Phase 0+: Added Unraid Docker + Nginx + Cloudflare Tunnel deployment package (`Dockerfile`, `docker-compose.yml`, `nginx.conf`, `docs/DEPLOY_UNRAID_CLOUDFLARE.md`) and updated `AGENTS.md`.
 
 ## Next Up — Phase 1: 8K WebGL2 Viewport + Auto Color Match
 - [ ] Drag-and-drop D5 Render pass loader (`Beauty`, `MaterialID`, `SkyMask`, `AO`, `Transparent`, optional `Normal`/`Depth`).
